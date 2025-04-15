@@ -88,4 +88,14 @@
     }
   });
 
+  chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
+    if (message.action === 'select') {
+      if (message.text) {
+        window.jetzt.select(message.text);
+      } else {
+        window.jetzt.select();
+      }
+    }
+  });
+
 })(this);

@@ -92,11 +92,20 @@ optsApp.controller("AppearanceCtrl", function ($scope, jetzt, Persist) {
 
 	$scope.fontWeights = ["normal", "bold", "100", "200", "300", "400", "500", "600", "700", "800", "900"];
 
-	window.chrome.fontSettings.getFontList(function (fonts){
-		$scope.$$phase || $scope.$apply(function () {
-			$scope.installedFonts = fonts;
+	if (chrome.permissions) {
+		chrome.permissions.contains({ permissions: ['fontSettings'] }, function (hasPermission) {
+		  if (hasPermission) {
+			chrome.fontSettings.getFontList(function (fonts) {
+			  $scope.$$phase || $scope.$apply(function () {
+				$scope.installedFonts = fonts;
+			  });
+			});
+		  } else {
+			console.log('fontSettings no permitido, saltando font list');
+		  }
 		});
-	});
+	  }
+	  
 
 	jetzt.config.refresh(function () {
 		$scope.font = jetzt.config("font_family");

@@ -1,7 +1,11 @@
-chrome.browserAction.onClicked.addListener(function(tab) {
+chrome.action.onClicked.addListener(function(tab) {
   console.log('Speed-reading in ' + tab.url);
-  chrome.tabs.executeScript(null,{
-    code: 'window.jetzt.select()'
+  chrome.scripting.executeScript({
+    target: { tabId: tab.id },
+    function: () => {
+      // My adapted function to manifest V3
+      chrome.runtime.sendMessage({ action: 'select', text: info.selectionText });
+    }
   });
 });
 

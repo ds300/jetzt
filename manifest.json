@@ -1,5 +1,5 @@
 {
-  "manifest_version": 2,
+  "manifest_version": 3,
 
   "name": "jetzt",
   "description": "Speed Reading",
@@ -35,7 +35,7 @@
   "icons": { "16": "img/icon16.png",
              "48": "img/icon48.png",
              "128": "img/icon128.png" },
-   "browser_action" : {
+   "action" : {
        "default_icon" :  { 
             "19": "img/icon19.png",
             "38": "img/icon38.png"
@@ -43,8 +43,10 @@
         "default_title" : "speed-read with jetzt"        
     },
     "background": {
-	    "scripts": ["background.js"],
-	    "persistent": false
+	    "service_worker": "background.js"
 	},
-	 "options_page" : "options/index.html"
+	 "options_ui" : {
+       "page": "options/index.html",
+       "open_in_tab": true
+     }
 }

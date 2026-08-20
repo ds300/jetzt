@@ -2,5 +2,6 @@
 !.gitignore
 
 /node_modules
+/dist
 /jetzt-solid.js
 /jetzt-solid.min.js

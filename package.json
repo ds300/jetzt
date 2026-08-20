@@ -1,7 +1,7 @@
 {
   "name": "jetzt",
-  "version": "1.0.1",
-  "description": "chrome eytension and bookmarklet for speed reading",
+  "version": "1.3.0",
+  "description": "Manifest V3 Chrome extension and bookmarklet for speed reading",
   "contributors": [
     "David Sheldrick",
     "Gustav Ahlberg",
@@ -13,7 +13,10 @@
     "Martin Butt"
   ],
   "scripts": {
-    "start": "grunt"
+    "start": "grunt",
+    "validate": "node scripts/validate-extension.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "package": "node scripts/validate-extension.mjs && node scripts/package-extension.mjs"
   },
   "devDependencies": {
     "grunt": "~0.4.4",

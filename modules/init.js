@@ -36,4 +36,34 @@
     return !!executor;
   };
 
+  /*
+   * Manifest V3 activation channel. The service worker sends only this
+   * structured, local command; no runtime code strings are ever evaluated.
+   */
+  if (typeof chrome !== "undefined" && chrome.runtime && chrome.runtime.onMessage) {
+    chrome.runtime.onMessage.addListener(function (message, sender, sendResponse) {
+      if (!message || message.type !== "jetzt/start") {
+        return;
+      }
+
+      try {
+        if (jetzt.isOpen()) {
+          jetzt.quit();
+          sendResponse({ok: true, action: "closed"});
+          return;
+        }
+
+        if (typeof message.selectionText === "string") {
+          jetzt.select({selectionText: message.selectionText});
+        } else {
+          jetzt.select();
+        }
+        sendResponse({ok: true, action: "started"});
+      } catch (error) {
+        console.error("Jetzt could not start:", error);
+        sendResponse({ok: false, error: error.message});
+      }
+    });
+  }
+
 })(this);
